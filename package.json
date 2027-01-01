@@ -1,0 +1,19 @@
+{
+  "name": "ca-recall",
+  "version": "2.0.0",
+  "description": "Deep SM-2 spaced-repetition flashcards, ICAI-style Question Bank, and Section/SA rapid-fire drills for CA Intermediate.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/sm2.test.mjs",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "ca-intermediate",
+    "icai",
+    "spaced-repetition",
+    "flashcards",
+    "question-bank",
+    "sm2"
+  ],
+  "license": "MIT"
+}

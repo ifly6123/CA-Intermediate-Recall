@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CA Recall — Colorful CA Intermediate Flashcard &amp; Mock Test Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-paper="home">
+    <!-- Sticky Glassmorphic Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brand-home-btn" class="brand" type="button" title="Back to Paper Hub">
+          <span class="brand-logo" aria-hidden="true">CA</span>
+          <span class="brand-text">
+            <strong>CA Recall</strong>
+            <small>ICAI Inter Studio</small>
+          </span>
+        </button>
+
+        <div class="topbar-stats" aria-label="Global Study Stats">
+          <span class="stat-pill"><strong id="global-total">1,120</strong> Cards</span>
+          <span class="stat-pill due"><strong id="global-due">0</strong> Due</span>
+          <span class="stat-pill mastered"><strong id="global-mastered">0</strong> Mastered</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="open-mock-global-btn" class="btn btn-accent btn-sm" type="button">
+            Mock Arena
+          </button>
+          <button id="open-add-btn" class="btn btn-ghost btn-sm" type="button">
+            + Add Card
+          </button>
+          <button id="open-guide-btn" class="btn btn-ghost btn-sm" type="button">
+            How It Works
+          </button>
+          <button id="backup-export-btn" class="btn btn-ghost btn-sm" type="button" title="Export progress backup">
+            Export
+          </button>
+          <label class="btn btn-ghost btn-sm file-btn" title="Import progress backup">
+            Import
+            <input id="backup-import-input" type="file" accept="application/json" hidden />
+          </label>
+          <button id="theme-toggle-btn" class="btn btn-icon" type="button" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- ==================== VIEW 1: PAPER HUB (HOME) ==================== -->
+      <section id="view-hub" class="view-section">
+        <div class="hub-hero">
+          <div class="hub-hero-copy">
+            <span class="eyebrow">ICAI New Scheme · 7 Papers · SM-2 Spaced Repetition</span>
+            <h1>Pick a Paper. Flip Square Cards. Ace Every Attempt.</h1>
+            <p class="hero-sub">
+              Each CA Intermediate paper now has its own dedicated color-coded studio with 3D square flashcards, searchable card gallery, timed mock tests, and rapid section drills.
+            </p>
+            <div class="hub-hero-actions">
+              <div class="group-filter" role="tablist" aria-label="Filter by CA Inter Group">
+                <button class="group-pill active" data-group="all" type="button">All 7 Papers</button>
+                <button class="group-pill" data-group="g1" type="button">Group I (P1–P3B)</button>
+                <button class="group-pill" data-group="g2" type="button">Group II (P4–P6)</button>
+              </div>
+              <button id="hub-launch-mock-btn" class="btn btn-primary" type="button">
+                Launch Full-Syllabus Timed Mock →
+              </button>
+            </div>
+          </div>
+
+          <div class="hub-progress-card">
+            <div class="progress-card-head">
+              <span>Overall Readiness</span>
+              <strong id="hub-mastery-pct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="hub-mastery-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="hub-kpi-grid">
+              <div class="mini-kpi">
+                <span class="mini-kpi-label">Total Deck</span>
+                <strong id="hub-kpi-total">1,120</strong>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi-label">Due Today</span>
+                <strong id="hub-kpi-due">0</strong>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi-label">Mastered</span>
+                <strong id="hub-kpi-mastered">0</strong>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi-label">Mock Qs</span>
+                <strong id="hub-kpi-qb">24</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="paper-portal-grid" class="paper-portal-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: DEDICATED PAPER PAGE ==================== -->
+      <section id="view-paper" class="view-section" hidden>
+        <!-- Breadcrumb + Quick Paper Switcher -->
+        <div class="paper-nav-strip">
+          <button id="back-to-hub-btn" class="btn btn-ghost btn-sm" type="button">
+            ← All 7 Papers
+          </button>
+          <div id="paper-switcher" class="paper-switcher" role="navigation" aria-label="Switch Paper"></div>
+        </div>
+
+        <!-- Paper-Themed Hero Banner -->
+        <div class="paper-banner">
+          <div class="paper-banner-left">
+            <div class="paper-banner-badges">
+              <span id="paper-group-badge" class="pill-badge">Group I</span>
+              <span id="paper-count-badge" class="pill-badge soft">160 Cards</span>
+            </div>
+            <h1 id="paper-title">P1 · Advanced Accounting</h1>
+            <p id="paper-subtitle" class="paper-subtitle">
+              Accounting Standards, Schedule III, Amalgamations, Consolidation &amp; Buy-Back
+            </p>
+          </div>
+
+          <div class="paper-banner-right">
+            <div class="paper-mini-stats">
+              <div>
+                <span>Due</span>
+                <strong id="paper-stat-due">0</strong>
+              </div>
+              <div>
+                <span>Mastered</span>
+                <strong id="paper-stat-mastered">0</strong>
+              </div>
+              <div>
+                <span>Progress</span>
+                <strong id="paper-stat-pct">0%</strong>
+              </div>
+            </div>
+            <div class="progress-track light">
+              <div id="paper-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper Sub-Navigation Tabs -->
+        <div class="paper-tabs" role="tablist" aria-label="Paper Study Modes">
+          <button class="paper-tab active" data-subtab="flashcards" type="button" role="tab" aria-selected="true">
+            Square Flashcards
+          </button>
+          <button class="paper-tab" data-subtab="gallery" type="button" role="tab" aria-selected="false">
+            Card Gallery
+          </button>
+          <button class="paper-tab" data-subtab="mock" type="button" role="tab" aria-selected="false">
+            Mock Test &amp; Case Bank
+          </button>
+          <button class="paper-tab" data-subtab="drill" type="button" role="tab" aria-selected="false">
+            Section Speed Drill
+          </button>
+        </div>
+
+        <!-- SUBTAB A: SQUARE 3D FLIP FLASHCARDS -->
+        <div id="subtab-flashcards" class="subtab-panel">
+          <div class="study-toolbar">
+            <div class="toolbar-left">
+              <label class="toggle-chip">
+                <input id="due-only-toggle" type="checkbox" checked />
+                <span>Due Cards Only</span>
+              </label>
+              <button id="shuffle-deck-btn" class="btn btn-ghost btn-sm" type="button">Shuffle</button>
+            </div>
+            <div class="toolbar-right">
+              <span id="deck-counter" class="counter-pill">Card 1 of 160</span>
+            </div>
+          </div>
+
+          <div id="flashcard-stage" class="flashcard-stage">
+            <!-- True Square 3D Flip Card -->
+            <div id="square-card-scene" class="square-card-scene">
+              <div id="square-card" class="square-card" tabindex="0" role="button" aria-label="Flip flashcard">
+                <!-- FRONT FACE -->
+                <div class="card-face card-face-front">
+                  <div class="card-ribbon">
+                    <span id="card-code" class="code-chip">AS 2</span>
+                    <span id="card-mastery" class="mastery-chip">New</span>
+                  </div>
+                  <div class="card-front-body">
+                    <p id="card-topic" class="card-topic">Valuation of Inventories</p>
+                    <h2 id="card-front" class="card-question">Loading question...</h2>
+                  </div>
+                  <div class="card-front-footer">
+                    <span class="flip-hint">Click card or press <kbd>Space</kbd> to flip inside ↻</span>
+                  </div>
+                </div>
+
+                <!-- INSIDE / BACK FACE -->
+                <div class="card-face card-face-back">
+                  <div class="card-back-header">
+                    <span id="card-back-code" class="code-chip">AS 2</span>
+                    <span class="inside-tag">Answer Inside</span>
+                    <button id="flip-back-btn" class="btn-flip-mini" type="button" title="Flip back to question">
+                      ↺ Front
+                    </button>
+                  </div>
+
+                  <div class="card-inside-scroll">
+                    <div class="inside-block provision">
+                      <div class="inside-label">Core Provision / Rule</div>
+                      <p id="card-provision"></p>
+                    </div>
+
+                    <div id="card-deep-wrap" class="inside-block deep">
+                      <div class="inside-label">Deep Dive &amp; Application</div>
+                      <p id="card-deep"></p>
+                    </div>
+
+                    <div id="card-trap-wrap" class="inside-block trap">
+                      <div class="inside-label">Exam Trap</div>
+                      <p id="card-trap"></p>
+                    </div>
+
+                    <div id="card-cue-wrap" class="inside-block cue">
+                      <div class="inside-label">Memory Key Cue</div>
+                      <p id="card-cue"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Navigation & SM-2 Rating Controls -->
+            <div class="study-controls">
+              <div class="nav-row">
+                <button id="prev-card-btn" class="btn btn-ghost" type="button">← Prev</button>
+                <button id="flip-card-btn" class="btn btn-primary" type="button">Flip Card (Space)</button>
+                <button id="next-card-btn" class="btn btn-ghost" type="button">Next →</button>
+              </div>
+
+              <div id="rating-bar" class="rating-bar" hidden>
+                <button class="rate-btn rate-again" data-rating="1" type="button">
+                  <span class="rate-title">1 · Again</span>
+                  <small id="int-again">Re-queue</small>
+                </button>
+                <button class="rate-btn rate-hard" data-rating="3" type="button">
+                  <span class="rate-title">2 · Hard</span>
+                  <small id="int-hard">1d</small>
+                </button>
+                <button class="rate-btn rate-good" data-rating="4" type="button">
+                  <span class="rate-title">3 · Good</span>
+                  <small id="int-good">1d</small>
+                </button>
+                <button class="rate-btn rate-easy" data-rating="5" type="button">
+                  <span class="rate-title">4 · Easy</span>
+                  <small id="int-easy">4d</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="empty-deck-state" class="empty-state" hidden>
+            <div class="empty-icon">🎉</div>
+            <h3>All caught up in this paper!</h3>
+            <p>You have zero due flashcards right now. Switch off "Due Cards Only" to revise the full 160-card deck.</p>
+            <button id="study-all-btn" class="btn btn-primary" type="button">Revise All Cards Now</button>
+          </div>
+        </div>
+
+        <!-- SUBTAB B: SQUARE CARD GALLERY (BROWSE ALL 160 CARDS) -->
+        <div id="subtab-gallery" class="subtab-panel" hidden>
+          <div class="gallery-toolbar">
+            <input
+              id="gallery-search"
+              class="search-input"
+              type="search"
+              placeholder="Search section, standard, topic, or keyword..."
+              autocomplete="off"
+            />
+            <select id="gallery-filter" class="select-input" aria-label="Filter gallery cards">
+              <option value="all">All Statuses</option>
+              <option value="due">Due Now</option>
+              <option value="new">New</option>
+              <option value="mastered">Mastered</option>
+            </select>
+            <span id="gallery-count" class="counter-pill">160 cards</span>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+
+        <!-- SUBTAB C: TIMED MOCK TEST & QUESTION BANK -->
+        <div id="subtab-mock" class="subtab-panel" hidden>
+          <div class="mock-arena-card">
+            <div class="mock-arena-head">
+              <div>
+                <span class="pill-badge">Exam Simulator</span>
+                <h3>Timed ICAI MCQ Mock Test</h3>
+                <p id="mock-intro-desc">Test yourself under exam pressure with a live timer, instant scoring, and full statutory explanations.</p>
+              </div>
+              <div class="mock-arena-actions">
+                <button id="start-paper-mock-btn" class="btn btn-primary" type="button">
+                  Start Paper Mock
+                </button>
+                <button id="start-all-mock-btn" class="btn btn-ghost" type="button">
+                  Start Full-Syllabus Mock (All 12 MCQs)
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Timed Mock Session -->
+            <div id="mock-session" class="mock-session" hidden>
+              <div class="mock-session-bar">
+                <span id="mock-q-counter" class="counter-pill">Question 1 / 12</span>
+                <span id="mock-timer" class="timer-pill">10:00</span>
+                <button id="mock-submit-btn" class="btn btn-accent btn-sm" type="button">Submit Test</button>
+              </div>
+              <div id="mock-question-container" class="mock-question-container"></div>
+              <div class="mock-nav-row">
+                <button id="mock-prev-btn" class="btn btn-ghost btn-sm" type="button">← Previous</button>
+                <button id="mock-next-btn" class="btn btn-primary btn-sm" type="button">Next →</button>
+              </div>
+            </div>
+
+            <!-- Mock Score Summary -->
+            <div id="mock-results" class="mock-results" hidden>
+              <div class="mock-score-banner">
+                <div>
+                  <span class="eyebrow">Mock Test Complete</span>
+                  <h2 id="mock-score-heading">Score: 0 / 0</h2>
+                  <p id="mock-score-sub">Review every explanation below to lock in the statutory logic.</p>
+                </div>
+                <button id="mock-retry-btn" class="btn btn-primary" type="button">Retake Mock</button>
+              </div>
+              <div id="mock-review-list" class="mock-review-list"></div>
+            </div>
+          </div>
+
+          <div class="qb-section-head">
+            <h3>ICAI Case-Study &amp; Practice Bank</h3>
+            <div class="qb-filters">
+              <select id="qb-scope-select" class="select-input">
+                <option value="paper">This Paper Only</option>
+                <option value="all">All 7 Papers</option>
+              </select>
+              <select id="qb-type-select" class="select-input">
+                <option value="all">All Types</option>
+                <option value="mcq">MCQs</option>
+                <option value="descriptive">Case-Study Descriptive</option>
+                <option value="bookmarked">Bookmarked</option>
+              </select>
+            </div>
+          </div>
+          <div id="qb-list" class="qb-list"></div>
+        </div>
+
+        <!-- SUBTAB D: RAPID SECTION / STANDARD DRILL -->
+        <div id="subtab-drill" class="subtab-panel" hidden>
+          <div class="drill-card">
+            <div class="drill-head">
+              <div>
+                <span class="pill-badge">Rapid Fire</span>
+                <h3>Section &amp; Standard Recall Drill</h3>
+              </div>
+              <div class="drill-stats">
+                <span class="stat-pill">Streak: <strong id="drill-streak">0</strong></span>
+                <span class="stat-pill mastered">Score: <strong id="drill-score">0 / 0</strong></span>
+              </div>
+            </div>
+            <p id="drill-prompt" class="drill-prompt">Loading drill...</p>
+            <div id="drill-options" class="drill-options"></div>
+            <div id="drill-feedback" class="drill-feedback" aria-live="polite"></div>
+            <div class="drill-footer">
+              <button id="drill-next-btn" class="btn btn-primary" type="button">Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== MODAL: ADD CUSTOM CARD ==================== -->
+    <div id="add-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+        <div class="modal-head">
+          <h2 id="add-modal-title">Add Custom CA Flashcard</h2>
+          <button id="close-add-btn" class="btn-icon-sm" type="button" aria-label="Close">✕</button>
+        </div>
+        <form id="add-card-form" class="modal-form">
+          <div class="form-row-2">
+            <label>
+              Paper
+              <select name="paper" id="add-paper-select" required>
+                <option value="as">P1 · Advanced Accounting</option>
+                <option value="law">P2 · Corporate Laws</option>
+                <option value="it">P3A · Income-tax</option>
+                <option value="gst">P3B · GST</option>
+                <option value="cost">P4 · Costing</option>
+                <option value="audit">P5 · Auditing &amp; Ethics</option>
+                <option value="fmsm">P6 · FM &amp; SM</option>
+              </select>
+            </label>
+            <label>
+              Section / Standard Code
+              <input name="code" type="text" placeholder="e.g., AS 10 or Sec 16(2)" required />
+            </label>
+          </div>
+          <label>
+            Topic
+            <input name="topic" type="text" placeholder="e.g., Component Depreciation" required />
+          </label>
+          <label>
+            Question (Front of Square Card)
+            <textarea name="front" rows="2" placeholder="Write the exam question or scenario..." required></textarea>
+          </label>
+          <label>
+            Core Provision / Answer (Inside Card)
+            <textarea name="provision" rows="2" placeholder="Direct statutory answer..." required></textarea>
+          </label>
+          <label>
+            Deep Dive (Optional)
+            <textarea name="deepDive" rows="2" placeholder="Additional numerical rules, exceptions, or nuances..."></textarea>
+          </label>
+          <div class="form-row-2">
+            <label>
+              Exam Trap (Optional)
+              <input name="examTrap" type="text" placeholder="Common mistake students make..." />
+            </label>
+            <label>
+              Key Cue (Optional)
+              <input name="keyCue" type="text" placeholder="1-line memory hook..." />
+            </label>
+          </div>
+          <div class="modal-actions">
+            <span id="add-status" class="status-text"></span>
+            <button class="btn btn-primary" type="submit">Save Flashcard</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: HOW IT WORKS ==================== -->
+    <div id="guide-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+        <div class="modal-head">
+          <h2 id="guide-modal-title">How CA Recall v3 Works</h2>
+          <button id="close-guide-btn" class="btn-icon-sm" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="guide-num">1</span>
+            <h4>Dedicated Paper Studios</h4>
+            <p>Each of the 7 CA Intermediate papers has its own color-coded page with 160 flashcards, searchable card gallery, mock tests, and rapid drills.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">2</span>
+            <h4>3D Square Flip Cards</h4>
+            <p>Read the question on the square front face, press <kbd>Space</kbd> or tap to flip the card open, and review the Provision, Deep Dive, Exam Trap, and Key Cue inside.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">3</span>
+            <h4>SM-2 Spaced Repetition</h4>
+            <p>Rate recall with keys <kbd>1</kbd>–<kbd>4</kbd> (Again, Hard, Good, Easy). Cards you struggle with reappear quickly; mastered cards space out to weeks.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">4</span>
+            <h4>Timed Mock Tests &amp; Offline Backup</h4>
+            <p>Take timed ICAI MCQ mocks anytime. All progress stays 100% offline in your browser—use Export/Import in the header to sync across devices.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="guide-got-it-btn" class="btn btn-primary" type="button">Start Studying →</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
